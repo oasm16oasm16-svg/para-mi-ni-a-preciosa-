@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101012">
+<title>Mi niña hermosa ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101012;
+  --panel:#19191d;
+  --white:#f4f1f2;
+  --muted:#aaa5aa;
+  --pink:#e5a0b6;
+  --pink-dark:#a9607d;
+  --border:#39353b;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button {font-family:inherit;cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+::selection {
+  background:var(--pink);
+  color:#171116;
+}
+
+/* PORTADA */
+
+.hero {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 24px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#55324255,transparent 58%),
+    #101012;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid #ffffff19;
+}
+
+.hero:after {
+  content:"♡";
+  position:absolute;
+  font-family:serif;
+  font-size:500px;
+  color:#e5a0b608;
+  right:-100px;
+  bottom:-190px;
+  pointer-events:none;
+}
+
+.hero-content {position:relative;z-index:2}
+
+.eyebrow {
+  color:var(--pink);
+  letter-spacing:5px;
+  font-size:10px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,11vw,100px);
+  font-weight:400;
+  margin:30px 0;
+  line-height:1.1;
+}
+
+.hero h1 em {
+  color:var(--pink);
+  font-weight:400;
+}
+
+.hero p {
+  max-width:390px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.primary-button {
+  background:var(--pink);
+  border:1px solid var(--pink);
+  color:#171116;
+  padding:16px 27px;
+  margin-top:35px;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.primary-button:hover {
+  background:transparent;
+  color:var(--pink);
+}
+
+/* NAVEGACIÓN */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:clamp(13px,4vw,35px);
+  padding:18px 10px;
+  background:#101012ed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff15;
+}
+
+nav a {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+nav a:hover {color:var(--pink)}
+
+nav .brand {
+  font-family:'Playfair Display',serif;
+  color:var(--pink);
+  font-size:17px;
+}
+
+/* SECCIONES */
+
+section {
+  max-width:1050px;
+  margin:auto;
+  padding:95px 24px;
+}
+
+.section-number {
+  font-size:10px;
+  color:var(--pink);
+  letter-spacing:4px;
+}
+
+h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,7vw,55px);
+  font-weight:400;
+  margin:17px 0;
+}
+
+.section-intro {
+  max-width:530px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.center {text-align:center}
+.center .section-intro {margin:auto}
+
+/* CONTADOR */
+
+.counter {
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.counter-item {
+  background:linear-gradient(145deg,#262228,#171619);
+  border:1px solid var(--border);
+  padding:27px 5px;
+  text-align:center;
+}
+
+.counter-item strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,6vw,45px);
+  color:var(--pink);
+  font-weight:400;
+}
+
+.counter-item span {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.next-date {
+  margin-top:18px;
+  background:#30232b;
+  border:1px solid #e5a0b644;
+  padding:23px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.next-date small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.next-date strong {
+  display:block;
+  color:var(--pink);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:400;
+}
+
+/* HISTORIA */
+
+.timeline {
+  max-width:650px;
+  margin:40px auto 0;
+  border-left:1px solid var(--pink-dark);
+  padding-left:28px;
+}
+
+.event {
+  position:relative;
+  background:var(--panel);
+  border:1px solid #ffffff13;
+  padding:25px;
+  margin-bottom:20px;
+  transition:.3s;
+}
+
+.event:hover {border-color:#e5a0b677}
+
+.event:before {
+  content:"";
+  position:absolute;
+  left:-35px;
+  top:30px;
+  width:12px;
+  height:12px;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:0 0 15px #e5a0b677;
+}
+
+.event small {
+  color:var(--pink);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.event h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:24px;
+  margin:12px 0;
+}
+
+.event p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* MOMENTOS */
+
+.moments-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+
+.moment-card {
+  min-height:180px;
+  padding:25px;
+  background:linear-gradient(145deg,#272228,#18171b);
+  border:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.3s;
+}
+
+.moment-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--pink-dark);
+}
+
+.moment-card .symbol {
+  color:var(--pink);
+  font-size:26px;
+}
+
+.moment-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:400;
+  margin-bottom:8px;
+}
+
+.moment-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* CARTA */
+
+.letter-section {
+  max-width:none;
+  text-align:center;
+  background:radial-gradient(ellipse at center,#482c3b55,transparent 70%);
+}
+
+.envelope {
+  max-width:480px;
+  margin:35px auto 0;
+  padding:38px 25px;
+  background:linear-gradient(145deg,#292329,#171519);
+  border:1px solid #e5a0b666;
+  box-shadow:0 20px 60px #0005;
+}
+
+.envelope-icon {
+  font-size:42px;
+  color:var(--pink);
+}
+
+.envelope h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:27px;
+  margin:15px 0;
+}
+
+.envelope p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.letter-button {
+  background:var(--pink);
+  color:#171116;
+  border:0;
+  padding:14px 25px;
+  margin-top:25px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.letter-content {
+  display:none;
+  max-width:550px;
+  margin:25px auto 0;
+  background:#f2e9eb;
+  color:#292329;
+  text-align:left;
+  padding:30px;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  line-height:2;
+  animation:appear .6s ease;
+}
+
+.letter-content.visible {display:block}
+
+.letter-content p {
+  color:#292329;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  line-height:2;
+  margin-bottom:18px;
+}
+
+.letter-ending {
+  color:#a9607d;
+  text-align:center;
+  margin-top:28px;
+  font-style:italic;
+}
+
+/* MÚSICA */
+
+.music-card {
+  max-width:650px;
+  margin:35px auto 0;
+  padding:25px;
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:25px;
+  align-items:center;
+  background:linear-gradient(145deg,#292329,#171519);
+  border:1px solid var(--border);
+}
+
+.album-art {
+  width:150px;
+  aspect-ratio:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at 50% 50%,#e5a0b6 0 3%,transparent 4%),
+    radial-gradient(circle at 50% 50%,#a75d7c,#36212e 65%,#151317);
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+}
+
+.music-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:400;
+}
+
+.music-info .artist {
+  color:var(--pink);
+  font-size:12px;
+  margin-top:8px;
+}
+
+.music-info p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
+  line-height:1.7;
+}
+
+.open-player {
+  margin-top:20px;
+  background:transparent;
+  border:1px solid var(--pink-dark);
+  color:var(--pink);
+  padding:12px 18px;
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.open-player:hover {
+  background:var(--pink);
+  color:#171116;
+}
+
+/* DISCO FLOTANTE */
+
+.music-launcher {
+  position:fixed;
+  z-index:1002;
+  top:18px;
+  right:20px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  border:1px solid #e5a0b688;
+  background:#211920;
+  color:var(--pink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 25px #0009;
+  transition:.3s;
+}
+
+.music-launcher:hover {
+  transform:scale(1.08);
+  background:#382432;
+}
+
+.launcher-disc {
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle,#e5a0b6 0 10%,#211920 11% 17%,transparent 18%),
+    repeating-radial-gradient(circle,#171419 0 3px,#30252f 4px 5px);
+  border:1px solid #e5a0b688;
+}
+
+.music-launcher.playing .launcher-disc {
+  animation:rotateDisc 4s linear infinite;
+}
+
+/* VENTANA DE MÚSICA */
+
+.youtube-window {
+  position:fixed;
+  z-index:1001;
+  right:20px;
+  top:85px;
+  width:min(340px,calc(100vw - 30px));
+  background:#19171d;
+  border:1px solid #e5a0b666;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 15px 50px #000b;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(120%);
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    opacity .3s,
+    visibility .3s;
+}
+
+.youtube-window.open {
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+
+.youtube-window.dragging {
+  transition:none;
+  user-select:none;
+}
+
+.youtube-header {
+  height:48px;
+  padding:0 13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#28212a;
+  border-bottom:1px solid #ffffff15;
+  cursor:grab;
+  touch-action:none;
+}
+
+.youtube-header:active {cursor:grabbing}
+
+.youtube-title {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.youtube-title strong {
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  font-weight:400;
+}
+
+.youtube-title span {
+  color:var(--pink);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.youtube-actions {
+  display:flex;
+  gap:7px;
+}
+
+.youtube-actions button {
+  width:27px;
+  height:27px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  background:#382c39;
+  color:var(--pink);
+  font-size:15px;
+  display:grid;
+  place-items:center;
+}
+
+.youtube-actions button:hover {
+  background:var(--pink);
+  color:#171116;
+}
+
+.music-preview {
+  padding:24px 20px 20px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at center,#59304466,transparent 75%),
+    #171519;
+}
+
+.preview-disc {
+  width:105px;
+  height:105px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  border:1px solid #e5a0b688;
+  background:
+    radial-gradient(circle,#e5a0b6 0 5%,#211920 6% 13%,transparent 14%),
+    repeating-radial-gradient(circle,#171419 0 4px,#30252f 5px 7px);
+  box-shadow:0 0 30px #e5a0b622;
+  animation:rotateDisc 9s linear infinite;
+}
+
+.music-preview h3 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:400;
+}
+
+.music-preview .preview-artist {
+  color:var(--pink);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:6px;
+}
+
+.music-preview p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin:16px auto;
+  max-width:260px;
+}
+
+.youtube-link {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  padding:14px;
+  background:var(--pink);
+  color:#171116;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  border:1px solid var(--pink);
+  transition:.3s;
+}
+
+.youtube-link:hover {
+  background:transparent;
+  color:var(--pink);
+}
+
+.youtube-footer {
+  padding:11px 13px;
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  border-top:1px solid #ffffff12;
+}
+
+/* FINAL */
+
+.final {
+  background:#19171b;
+  text-align:center;
+  max-width:none;
+  padding:95px 25px;
+  border-top:1px solid #ffffff12;
+}
+
+.final h2 {
+  font-size:clamp(38px,9vw,65px);
+}
+
+.final p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:430px;
+  margin:auto;
+}
+
+.final .pink {
+  color:var(--pink);
+  font-size:30px;
+  margin-top:25px;
+}
+
+footer {
+  text-align:center;
+  color:#777179;
+  font-size:10px;
+  letter-spacing:3px;
+  padding:30px;
+}
+
+/* ANIMACIONES */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes rotateDisc {
+  from {transform:rotate(0deg)}
+  to {transform:rotate(360deg)}
+}
+
+/* MÓVILES */
+
+@media(max-width:600px) {
+  nav {gap:14px}
+  nav a {font-size:9px}
+  nav .brand {display:none}
+
+  section {padding:75px 20px}
+
+  .counter {gap:6px}
+  .counter-item {padding:20px 3px}
+  .counter-item span {
+    font-size:8px;
+    letter-spacing:1px;
+  }
+
+  .next-date {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .moments-grid {gap:9px}
+
+  .moment-card {
+    padding:17px;
+    min-height:165px;
+  }
+
+  .moment-card h3 {font-size:19px}
+
+  .music-card {
+    grid-template-columns:90px 1fr;
+    padding:17px;
+    gap:15px;
+  }
+
+  .album-art {width:90px}
+  .music-info h3 {font-size:20px}
+
+  .music-launcher {
+    top:12px;
+    right:12px;
+    width:48px;
+    height:48px;
+  }
+
+  .launcher-disc {
+    width:33px;
+    height:33px;
+  }
+
+  .youtube-window {
+    top:72px;
+    right:15px;
+    width:calc(100vw - 30px);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">Un regalo para ti</div>
+    <h1>Mi niña <em>hermosa.</em></h1>
+    <p>
+      Quería hacerte algo que fuera solamente tuyo.
+      Así que aquí está: una pequeña página que
+      preparé pensando en ti.
+    </p>
+    <button class="primary-button"
+      onclick="document.getElementById('tiempo').scrollIntoView({behavior:'smooth'})">
+      ENTRAR ♡
+    </button>
+  </div>
+</header>
+
+<nav>
+  <a href="#tiempo">NOSOTROS</a>
+  <a href="#historia">FECHAS</a>
+  <a href="#momentos">MOMENTOS</a>
+  <a class="brand" href="#inicio">♡</a>
+  <a href="#carta">CARTA</a>
+  <a href="#musica">MÚSICA</a>
+</nav>
+
+<section class="reveal center" id="tiempo">
+  <div class="section-number">01 / NOSOTROS</div>
+  <h2>Desde aquel 9.</h2>
+  <p class="section-intro">
+    Nuestro tiempo juntos, contado desde el día
+    que comenzó nuestra relación.
+  </p>
+
+  <div class="counter">
+    <div class="counter-item">
+      <strong id="years">0</strong>
+      <span>AÑOS</span>
+    </div>
+    <div class="counter-item">
+      <strong id="months">0</strong>
+      <span>MESES</span>
+    </div>
+    <div class="counter-item">
+      <strong id="days">0</strong>
+      <span>DÍAS</span>
+    </div>
+    <div class="counter-item">
+      <strong id="next">0</strong>
+      <span>PARA EL 9</span>
+    </div>
+  </div>
+
+  <div class="next-date">
+    <div>
+      <small>NUESTRO ANIVERSARIO</small>
+      <strong>09 · FEBRERO</strong>
+    </div>
+    <div>
+      <small>NUESTRO MESESARIO</small>
+      <strong>CADA DÍA 09 ♡</strong>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="historia">
+  <div class="section-number">02 / FECHAS</div>
+  <h2>Algunas fechas nuestras.</h2>
+  <p class="section-intro">
+    Las fechas importantes de nuestra relación.
+  </p>
+
+  <div class="timeline">
+    <article class="event">
+      <small>09 DE FEBRERO</small>
+      <h3>Nuestro aniversario.</h3>
+      <p>El día en que comenzamos nuestra relación.</p>
+    </article>
+
+    <article class="event">
+      <small>CADA DÍA 09</small>
+      <h3>Un mes más juntos.</h3>
+      <p>Nuestro pequeño día especial de cada mes.</p>
+    </article>
+
+    <article class="event">
+      <small>LOS PRÓXIMOS CAPÍTULOS</small>
+      <h3>Más fechas por agregar.</h3>
+      <p>Aquí podremos guardar otros días que sean importantes para ambos.</p>
+    </article>
+  </div>
+</section>
+
+<section class="reveal" id="momentos">
+  <div class="section-number">03 / MOMENTOS</div>
+  <h2>Cosas de nosotros.</h2>
+  <p class="section-intro">
+    No todo lo que compartimos necesita una fotografía.
+    También están las cosas que hacemos desde lejos.
+  </p>
+
+  <div class="moments-grid">
+    <article class="moment-card">
+      <div class="symbol">⌘</div>
+      <div>
+        <h3>Cuando jugamos.</h3>
+        <p>Nuestras partidas y el tiempo que compartimos en los juegos.</p>
+      </div>
+    </article>
+
+    <article class="moment-card">
+      <div class="symbol">✉</div>
+      <div>
+        <h3>Nuestras conversaciones.</h3>
+        <p>Todo lo que nos contamos durante el día.</p>
+      </div>
+    </article>
+
+    <article class="moment-card">
+      <div class="symbol">♫</div>
+      <div>
+        <h3>La música.</h3>
+        <p>Las canciones que compartimos y las que nos recuerdan al otro.</p>
+      </div>
+    </article>
+
+    <article class="moment-card">
+      <div class="symbol">♡</div>
+      <div>
+        <h3>Estar presentes.</h3>
+        <p>Esos ratos en los que simplemente nos hacemos compañía.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="letter-section reveal" id="carta">
+  <div class="section-number">04 / PARA TI</div>
+  <h2>Te escribí algo.</h2>
+  <p class="section-intro">Hay algo guardado aquí.</p>
+
+  <div class="envelope">
+    <div class="envelope-icon">✉</div>
+    <h3>Mi niña hermosa</h3>
+    <p>Una carta hecha para ti.</p>
+
+    <button class="letter-button" onclick="openLetter()">
+      ABRIR CARTA ♡
+    </button>
+
+    <div class="letter-content" id="letterContent">
+      <p>Hola, mi vida.</p>
+
+      <p>
+        Quería hacer algo diferente para ti, algo que no fuera solamente otro mensaje.
+        Hice esta página para que tengas un pedacito de todo lo que quisiera decirte,
+        aunque seguramente me quede corto.
+      </p>
+
+      <p>
+        Desde que empezamos a hablar me hiciste sentir cosas que nunca había sentido
+        con alguien más. Me hiciste sentir amado, querido y hasta sentirme mejor
+        conmigo mismo. Quizá no te das cuenta de lo mucho que significó eso para mí,
+        pero de verdad lo hizo.
+      </p>
+
+      <p>
+        Sé que no siempre hacemos las cosas bien, que aveces pensamos diferente o
+        que hay momentos en los que simplemente no sabemos como entendernos.
+        Pero quiero que sepas algo, no necesito que todo sea perfecto para quererte.
+        No quiero que mi cariño dependa de que tengamos un buen día, de que estemos
+        de acuerdo en todo o de que nunca tengamos problemas.
+      </p>
+
+      <p>
+        Quiero seguir conociendote, incluso esas partes de ti que todavía no conozco
+        del todo. Quiero escuchar lo que tengas que contarme, saber que te hace feliz,
+        que te preocupa, que cosas te emocionan, incluso cuando me cuentas algo que
+        para ti parece insignificante. Me gusta que me cuentes de tu día, de lo que
+        hiciste, de lo que viste o de cualquier tontería que se te haya pasado por
+        la cabeza. No sé, simplemente me gusta saber de ti.
+      </p>
+
+      <p>
+        Y espero que nunca sientas que tienes que convertirte en alguien más para
+        que yo te quiera. No tienes que tener siempre las palabras correctas, estar
+        de buen humor o hacer algo especial para hacerme feliz. Me gusta que seas tú,
+        incluso en esos días en los que no sabes que decir o simplemente quieres
+        estar tranquila.
+      </p>
+
+      <p>
+        A veces me pongo a pensar en como empezó todo, en aquellas primeras
+        conversaciones que tuvimos, y me parece increíble que una persona que al
+        principio apenas estaba conociendo terminara convirtiendose en alguien tan
+        importante para mí. No sabía todo lo que iba a llegar a sentir por ti,
+        ni todos los recuerdos que terminaríamos compartiendo.
+      </p>
+
+      <p>
+        Y si pudiera regresar a ese primer día, no cambiaría nada de haber empezado
+        a hablar contigo. Volvería a conocerte, a descubrir poco a poco quién eres
+        y a vivir todo lo que nos ha traído hasta aquí.
+      </p>
+
+      <p>
+        No sé cómo vaya a ser cada día que nos espera, pero sí sé que hoy sigo
+        queriendo compartirlos contigo. Todavía tengo muchísimas cosas que quisiera
+        vivir a tu lado y otras tantas que quisiera contarte.
+      </p>
+
+      <p>
+        Te amo muchísimo, mi niña hermosa. Y aunque esta página tenga muchas palabras,
+        ninguna alcanza para guardar todo lo que significas para mí.
+      </p>
+
+      <div class="letter-ending">
+        Y bueno... espero que cuando vuelvas a ver esta página recuerdes que hay
+        alguien que te quiere muchísimo y que hizo todo esto pensando en ti. ♡
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal center" id="musica">
+  <div class="section-number">05 / MÚSICA</div>
+  <h2>Una canción para ti.</h2>
+  <p class="section-intro">
+    Hay canciones que merecen tener su propio lugar.
+    Esta es una de ellas.
+  </p>
+
+  <div class="music-card">
+    <div class="album-art">♫</div>
+    <div class="music-info">
+      <h3>Lo Que Siento</h3>
+      <div class="artist">CUCO</div>
+      <p>Una canción que quería tener aquí.</p>
+      <button class="open-player" onclick="togglePlayer(true)">
+        ♫ ABRIR REPRODUCTOR
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCO FLOTANTE -->
+
+<button
+  class="music-launcher"
+  id="musicLauncher"
+  onclick="togglePlayer()"
+  aria-label="Abrir canción"
+  aria-expanded="false">
+  <div class="launcher-disc"></div>
+</button>
+
+<!-- VENTANA DE MÚSICA SIN IFRAME -->
+
+<div class="youtube-window" id="youtubeWindow">
+  <div class="youtube-header" id="youtubeHeader">
+    <div class="youtube-title">
+      <strong>Lo Que Siento</strong>
+      <span>CUCO · YOUTUBE</span>
+    </div>
+
+    <div class="youtube-actions">
+      <button onclick="minimizePlayer()" aria-label="Minimizar">−</button>
+      <button onclick="closePlayer()" aria-label="Cerrar">×</button>
+    </div>
+  </div>
+
+  <div class="music-preview">
+    <div class="preview-disc"></div>
+    <h3>Lo Que Siento</h3>
+    <div class="preview-artist">CUCO</div>
+    <p>
+      Esta canción tiene un lugar especial en esta página.
+      Puedes escucharla directamente en YouTube.
+    </p>
+
+    <a
+      class="youtube-link"
+      href="https://www.youtube.com/watch?v=AjGkbFqi67c"
+      target="_blank"
+      rel="noopener noreferrer">
+      ♫ ESCUCHAR EN YOUTUBE ↗
+    </a>
+  </div>
+
+  <div class="youtube-footer">
+    Una canción para acompañar este pequeño rincón. ♡
+  </div>
+</div>
+
+<section class="final reveal">
+  <div class="section-number">PARA ESMERALDA</div>
+  <h2>Mi niña hermosa.</h2>
+  <p>
+    Gracias por formar parte de mi vida.
+    Quería que tuvieras un lugar especial
+    hecho por mí.
+  </p>
+  <div class="pink">♡</div>
+</section>
+
+<footer>
+  HECHO POR MÍ, PARA TI.
+</footer>
+
+<script>
+
+/* FECHA DE INICIO */
+
+const startDate = new Date(2026, 1, 9);
+startDate.setHours(0,0,0,0);
+
+function updateCounter() {
+  const now = new Date();
+
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+
+  if (now.getDate() < startDate.getDate()) months--;
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  years = Math.max(0, years);
+
+  const totalMonths = Math.max(0, years * 12 + months);
+
+  const elapsedDays = Math.max(0, Math.floor(
+    (now - startDate) / 86400000
+  ));
+
+  let nextDate = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    9
+  );
+
+  if (now.getDate() >= 9) {
+    nextDate.setMonth(nextDate.getMonth() + 1);
+  }
+
+  const daysUntil = Math.ceil(
+    (nextDate - now) / 86400000
+  );
+
+  document.getElementById("years").textContent = years;
+  document.getElementById("months").textContent = totalMonths;
+  document.getElementById("days").textContent = elapsedDays;
+  document.getElementById("next").textContent = daysUntil;
+}
+
+/* CARTA */
+
+function openLetter() {
+  document.getElementById("letterContent")
+    .classList.toggle("visible");
+}
+
+/* ANIMACIONES */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* VENTANA DE MÚSICA */
+
+const youtubeWindow = document.getElementById("youtubeWindow");
+const musicLauncher = document.getElementById("musicLauncher");
+const youtubeHeader = document.getElementById("youtubeHeader");
+
+function togglePlayer(force) {
+  const shouldOpen = typeof force === "boolean"
+    ? force
+    : !youtubeWindow.classList.contains("open");
+
+  youtubeWindow.classList.toggle("open", shouldOpen);
+  musicLauncher.classList.toggle("playing", shouldOpen);
+
+  musicLauncher.setAttribute(
+    "aria-expanded",
+    String(shouldOpen)
+  );
+}
+
+function minimizePlayer() {
+  youtubeWindow.classList.remove("open");
+  musicLauncher.classList.remove("playing");
+
+  musicLauncher.setAttribute("aria-expanded", "false");
+}
+
+function closePlayer() {
+  minimizePlayer();
+
+  /* Regresa la ventana a su posición inicial */
+  youtubeWindow.style.left = "";
+  youtubeWindow.style.top = "";
+  youtubeWindow.style.right = "";
+  youtubeWindow.style.bottom = "";
+}
+
+/* ARRASTRAR LA VENTANA */
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let initialX = 0;
+let initialY = 0;
+
+youtubeHeader.addEventListener("pointerdown", function(e) {
+  if (e.target.closest("button")) return;
+
+  dragging = true;
+
+  const rect = youtubeWindow.getBoundingClientRect();
+
+  startX = e.clientX;
+  startY = e.clientY;
+  initialX = rect.left;
+  initialY = rect.top;
+
+  youtubeWindow.classList.add("dragging");
+
+  youtubeHeader.setPointerCapture(e.pointerId);
+});
+
+youtubeHeader.addEventListener("pointermove", function(e) {
+  if (!dragging) return;
+
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+
+  const maxX = window.innerWidth - youtubeWindow.offsetWidth;
+  const maxY = window.innerHeight - youtubeWindow.offsetHeight;
+
+  const newX = Math.max(0, Math.min(maxX, initialX + dx));
+  const newY = Math.max(0, Math.min(maxY, initialY + dy));
+
+  youtubeWindow.style.left = newX + "px";
+  youtubeWindow.style.top = newY + "px";
+  youtubeWindow.style.right = "auto";
+});
+
+function stopDragging() {
+  dragging = false;
+  youtubeWindow.classList.remove("dragging");
+}
+
+youtubeHeader.addEventListener("pointerup", stopDragging);
+youtubeHeader.addEventListener("pointercancel", stopDragging);
+
+/* INICIO */
+
+updateCounter();
+
+</script>
+
+</body>
+</html>
