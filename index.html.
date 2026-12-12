@@ -507,7 +507,7 @@ h2 {
   animation:rotateDisc 4s linear infinite;
 }
 
-/* VENTANA DE MÚSICA */
+/* VENTANA DE YOUTUBE */
 
 .youtube-window {
   position:fixed;
@@ -522,6 +522,7 @@ h2 {
   box-shadow:0 15px 50px #000b;
   opacity:0;
   visibility:hidden;
+  pointer-events:none;
   transform:translateX(120%);
   transition:
     transform .4s cubic-bezier(.2,.8,.2,1),
@@ -532,6 +533,7 @@ h2 {
 .youtube-window.open {
   opacity:1;
   visibility:visible;
+  pointer-events:auto;
   transform:translateX(0);
 }
 
@@ -594,30 +596,33 @@ h2 {
   color:#171116;
 }
 
-.music-preview {
-  padding:24px 20px 20px;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at center,#59304466,transparent 75%),
-    #171519;
+/* VIDEO INTEGRADO */
+
+.youtube-video {
+  width:100%;
+  aspect-ratio:16 / 9;
+  background:#000;
+  position:relative;
 }
 
-.preview-disc {
-  width:105px;
-  height:105px;
-  margin:0 auto 18px;
-  border-radius:50%;
-  border:1px solid #e5a0b688;
+.youtube-video iframe {
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+}
+
+.music-preview {
+  padding:17px 18px;
+  text-align:center;
   background:
-    radial-gradient(circle,#e5a0b6 0 5%,#211920 6% 13%,transparent 14%),
-    repeating-radial-gradient(circle,#171419 0 4px,#30252f 5px 7px);
-  box-shadow:0 0 30px #e5a0b622;
-  animation:rotateDisc 9s linear infinite;
+    radial-gradient(ellipse at center,#59304444,transparent 75%),
+    #171519;
 }
 
 .music-preview h3 {
   font-family:'Playfair Display',serif;
-  font-size:22px;
+  font-size:21px;
   font-weight:400;
 }
 
@@ -625,36 +630,15 @@ h2 {
   color:var(--pink);
   font-size:10px;
   letter-spacing:3px;
-  margin-top:6px;
+  margin-top:5px;
 }
 
 .music-preview p {
   color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-  margin:16px auto;
-  max-width:260px;
-}
-
-.youtube-link {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  width:100%;
-  padding:14px;
-  background:var(--pink);
-  color:#171116;
   font-size:10px;
-  font-weight:600;
-  letter-spacing:1.5px;
-  border:1px solid var(--pink);
-  transition:.3s;
-}
-
-.youtube-link:hover {
-  background:transparent;
-  color:var(--pink);
+  line-height:1.7;
+  margin:12px auto 0;
+  max-width:260px;
 }
 
 .youtube-footer {
@@ -1049,7 +1033,7 @@ footer {
   <div class="launcher-disc"></div>
 </button>
 
-<!-- VENTANA DE MÚSICA SIN IFRAME -->
+<!-- REPRODUCTOR INTEGRADO -->
 
 <div class="youtube-window" id="youtubeWindow">
   <div class="youtube-header" id="youtubeHeader">
@@ -1064,22 +1048,21 @@ footer {
     </div>
   </div>
 
+  <div class="youtube-video">
+    <iframe
+      id="youtubeFrame"
+      title="Lo Que Siento - Cuco"
+      src="about:blank"
+      allow="autoplay; encrypted-media; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
   <div class="music-preview">
-    <div class="preview-disc"></div>
     <h3>Lo Que Siento</h3>
     <div class="preview-artist">CUCO</div>
-    <p>
-      Esta canción tiene un lugar especial en esta página.
-      Puedes escucharla directamente en YouTube.
-    </p>
-
-    <a
-      class="youtube-link"
-      href="https://www.youtube.com/watch?v=AjGkbFqi67c"
-      target="_blank"
-      rel="noopener noreferrer">
-      ♫ ESCUCHAR EN YOUTUBE ↗
-    </a>
+    <p>Una canción que tiene su propio lugar aquí. ♡</p>
   </div>
 
   <div class="youtube-footer">
@@ -1171,16 +1154,38 @@ document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
 
-/* VENTANA DE MÚSICA */
+/* REPRODUCTOR DE YOUTUBE */
 
 const youtubeWindow = document.getElementById("youtubeWindow");
 const musicLauncher = document.getElementById("musicLauncher");
 const youtubeHeader = document.getElementById("youtubeHeader");
+const youtubeFrame = document.getElementById("youtubeFrame");
+
+const youtubeURL =
+  "https://www.youtube.com/embed/AjGkbFqi67c?autoplay=1&playsinline=1&rel=0";
+
+let youtubeLoaded = false;
+
+function loadYoutube() {
+  if (youtubeLoaded) return;
+
+  youtubeFrame.src = youtubeURL;
+  youtubeLoaded = true;
+}
+
+function stopYoutube() {
+  youtubeFrame.src = "about:blank";
+  youtubeLoaded = false;
+}
 
 function togglePlayer(force) {
   const shouldOpen = typeof force === "boolean"
     ? force
     : !youtubeWindow.classList.contains("open");
+
+  if (shouldOpen) {
+    loadYoutube();
+  }
 
   youtubeWindow.classList.toggle("open", shouldOpen);
   musicLauncher.classList.toggle("playing", shouldOpen);
@@ -1193,19 +1198,22 @@ function togglePlayer(force) {
 
 function minimizePlayer() {
   youtubeWindow.classList.remove("open");
-  musicLauncher.classList.remove("playing");
+  musicLauncher.classList.add("playing");
 
   musicLauncher.setAttribute("aria-expanded", "false");
 }
 
 function closePlayer() {
   minimizePlayer();
+  stopYoutube();
 
   /* Regresa la ventana a su posición inicial */
   youtubeWindow.style.left = "";
   youtubeWindow.style.top = "";
   youtubeWindow.style.right = "";
   youtubeWindow.style.bottom = "";
+
+  musicLauncher.classList.remove("playing");
 }
 
 /* ARRASTRAR LA VENTANA */
